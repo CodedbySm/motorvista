@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "brand": "GadgetScope",
+  "colors": {
+    "backgroundMain": "#080D19",
+    "backgroundSecondary": "#10182A",
+    "glassPanel": "rgba(255, 255, 255, 0.07)",
+    "glassBorder": "rgba(255, 255, 255, 0.13)",
+    "textPrimary": "#F5F7FC",
+    "textSecondary": "#A5AEC0",
+    "accentBlue": "#61A5FA",
+    "accentPurple": "#A78BFA",
+    "accentCyan": "#56D8E8"
+  },
+  "typography": {
+    "display": "Sora",
+    "sans": "Manrope",
+    "mono": "JetBrains Mono"
+  }
+}

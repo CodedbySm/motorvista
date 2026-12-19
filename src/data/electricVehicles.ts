@@ -1,0 +1,436 @@
+import type { ElectricVehicle } from "./types";
+
+export const ELECTRIC_VEHICLES: ElectricVehicle[] = [
+  {
+    id: "tata-nexon-ev",
+    slug: "tata-nexon-ev",
+    name: "Tata Nexon.ev",
+    brandId: "tata-motors",
+    brandName: "Tata.ev (Tata Motors)",
+    model: "Nexon.ev",
+    category: "electric-cars",
+    compareGroup: "ev",
+    bodyType: "Electric Compact SUV",
+    modelYear: 2024,
+    launchDate: "2024-09-24",
+    image: "/images/cat-ev.jpg",
+    trending: true,
+    overview:
+      "The Tata Nexon.ev is an all-electric compact SUV offering 30 kWh (MR), 40.5 kWh (LR), and 45 kWh battery packs, CCS2 DC fast charging, Vehicle-to-Vehicle/Load (V2V/V2L) capability, and a 5-star Bharat NCAP safety rating.",
+    priceMinINR: 1249000,
+    priceMaxINR: 1719000,
+    priceBasis:
+      "Reference ex-showroom range (Creative 30 kWh to Empowered+ 45 kWh; verify latest Tata.ev pricing).",
+    variants: [
+      {
+        name: "Creative+ MR (30 kWh)",
+        fuelOrPowertrain: "Electric 30 kWh",
+        transmission: "Single-Speed Automatic",
+        exShowroomINR: 1249000,
+      },
+      {
+        name: "Fearless LR (40.5 kWh)",
+        fuelOrPowertrain: "Electric 40.5 kWh",
+        transmission: "Single-Speed Automatic",
+        exShowroomINR: 1499000,
+      },
+      {
+        name: "Empowered+ 45 (45 kWh)",
+        fuelOrPowertrain: "Electric 45 kWh",
+        transmission: "Single-Speed Automatic",
+        exShowroomINR: 1699000,
+      },
+    ],
+    claimedEfficiencyLabel: "MIDC / ARAI Claimed Range",
+    claimedEfficiencyValue: "325 km (30 kWh) / 465 km (40.5 kWh) / 489 km (45 kWh)",
+    efficiencyNumeric: 465,
+    testedEfficiencyValue:
+      "Not independently tested by MotorVista; typical highway EV range is 25–35% lower than MIDC certified figures.",
+    cardHighlights: [
+      { label: "Battery Packs", value: "30 / 40.5 / 45 kWh" },
+      { label: "Claimed Range", value: "325–489 km (MIDC/ARAI)" },
+      { label: "Safety Rating", value: "5-Star Bharat NCAP" },
+      { label: "DC Connector", value: "CCS2 Fast Charging" },
+    ],
+    specs: {
+      batteryCapacity: "30 kWh (MR) / 40.5 kWh (LR) / 45 kWh (45-series) Liquid-Cooled IP67",
+      motorPower: "95 kW (129 PS) MR | 106 kW (144 PS) LR/45 | 215 Nm Torque",
+      claimedRange: "325 km (30 kWh) | 465 km (40.5 kWh) | 489 km (45 kWh) — MIDC/ARAI",
+      testedRange:
+        "Not independently tested by MotorVista (real-world C75 range quoted by Tata.ev on 45 kWh is ~350–370 km)",
+      chargingTime:
+        "DC Fast Charge (10–80%): ~40–56 min via CCS2 | AC 7.2 kW Wallbox (10–100%): ~4.3–6.5 hrs",
+      chargingConnector: "CCS2 (Combined Charging System Type 2)",
+      chargingOptions:
+        "15A Portable Charger (3.3 kW), 7.2 kW AC Wallbox, Public CCS2 DC Fast Chargers",
+      batteryWarranty: "8 Years / 1,60,000 km (check Unlimited km terms on newer 45 kWh packs)",
+      vehicleWarranty: "3 Years / 1,25,000 km standard vehicle warranty",
+      ownershipInformation:
+        "Multi-mode regenerative braking (4 levels via paddle shifters), V2L/V2V power export on LR/45 trims, low routine mechanical servicing.",
+      energyConsumptionKwhPer100Km: 13.5,
+      seatingCapacity: 5,
+      safetyFeatures:
+        "5-Star Bharat NCAP rating, 6 Airbags standard, ESP, All-Wheel Disc Brakes, Hill Descent Control, 360-degree camera",
+    },
+    editorialPros: [
+      "5-star Bharat NCAP rating with 6 airbags and all-wheel disc brakes.",
+      "45 kWh variant increases usable real-world highway range and adds panoramic sunroof.",
+      "Paddle-controlled 4-step regenerative braking adapts well to city traffic.",
+    ],
+    editorialCons: [
+      "Under-thigh support on rear seats is slightly raised due to underfloor battery packaging.",
+      "Public CCS2 charging availability on remote highways still requires route planning.",
+    ],
+    ownershipConsiderations: [
+      "Home 15A or 7.2 kW AC wallbox installation keeps per-km energy cost dramatically lower than petrol.",
+      "Verify state EV road-tax exemption status before calculating on-road price.",
+    ],
+    suitableUsers: [
+      "Daily city and inter-city commuters driving 40+ km/day",
+      "Families wanting a 5-star crash-tested Indian EV SUV",
+    ],
+    similarVehicleIds: ["tata-punch-ev", "mg-windsor-ev", "tata-nexon"],
+    officialReferenceUrl: "https://ev.tatamotors.com/suv/nexon.html",
+    officialReferenceLabel: "Tata.ev Official Nexon.ev Specifications",
+    lastVerifiedDate: "2026-12-19",
+  },
+  {
+    id: "tata-punch-ev",
+    slug: "tata-punch-ev",
+    name: "Tata Punch.ev",
+    brandId: "tata-motors",
+    brandName: "Tata.ev (Tata Motors)",
+    model: "Punch.ev",
+    category: "electric-cars",
+    compareGroup: "ev",
+    bodyType: "Electric Micro-SUV",
+    modelYear: 2024,
+    launchDate: "2024-01-17",
+    image: "/images/cat-ev.jpg",
+    trending: false,
+    overview:
+      "Built on Tata's dedicated acti.ev skateboard architecture, the Tata Punch.ev offers 25 kWh and 35 kWh battery options, a flat floor, front trunk (frunk), and a 5-star Bharat NCAP safety rating.",
+    priceMinINR: 999000,
+    priceMaxINR: 1429000,
+    priceBasis:
+      "Reference ex-showroom range (Smart 25 kWh to Empowered+ S LR 35 kWh; verify current pricing).",
+    variants: [
+      {
+        name: "Smart (25 kWh)",
+        fuelOrPowertrain: "Electric 25 kWh",
+        transmission: "Single-Speed Automatic",
+        exShowroomINR: 999000,
+      },
+      {
+        name: "Adventure LR (35 kWh)",
+        fuelOrPowertrain: "Electric 35 kWh",
+        transmission: "Single-Speed Automatic",
+        exShowroomINR: 1299000,
+      },
+      {
+        name: "Empowered+ S LR (35 kWh)",
+        fuelOrPowertrain: "Electric 35 kWh",
+        transmission: "Single-Speed Automatic",
+        exShowroomINR: 1429000,
+      },
+    ],
+    claimedEfficiencyLabel: "MIDC Claimed Range",
+    claimedEfficiencyValue: "315 km (25 kWh) / 421 km (35 kWh) — MIDC",
+    efficiencyNumeric: 315,
+    testedEfficiencyValue: "Not independently tested by MotorVista",
+    cardHighlights: [
+      { label: "Battery Packs", value: "25 kWh / 35 kWh" },
+      { label: "Claimed Range", value: "315–421 km (MIDC)" },
+      { label: "Safety Rating", value: "5-Star Bharat NCAP" },
+      { label: "Boot + Frunk", value: "366 L + 14 L Frunk" },
+    ],
+    specs: {
+      batteryCapacity: "25 kWh (MR) / 35 kWh (LR) IP67 Liquid-Cooled",
+      motorPower: "60 kW (114 Nm) MR | 90 kW (190 Nm) LR",
+      claimedRange: "315 km (25 kWh) | 421 km (35 kWh) — MIDC",
+      testedRange: "Not independently tested by MotorVista",
+      chargingTime:
+        "10–80% in ~56 min via 50 kW CCS2 DC fast charger | AC 3.3 kW / 7.2 kW options",
+      chargingConnector: "CCS2 (Front-mounted charging port)",
+      chargingOptions: "15A Portable 3.3 kW, Optional 7.2 kW AC Wallbox, CCS2 DC Fast Charger",
+      batteryWarranty: "8 Years / 1,60,000 km",
+      vehicleWarranty: "3 Years / 1,25,000 km",
+      ownershipInformation:
+        "Dedicated EV architecture yields a flat rear floor, 366 L boot + 14 L frunk, and 190 mm ground clearance.",
+      energyConsumptionKwhPer100Km: 12.2,
+      seatingCapacity: 5,
+      safetyFeatures:
+        "5-Star Bharat NCAP rating, 6 Airbags standard, ESP, Electronic Parking Brake with Auto-Hold (LR)",
+    },
+    editorialPros: [
+      "Compact city footprint with 190 mm ground clearance and 5-star Bharat NCAP rating.",
+      "Dedicated acti.ev platform provides a flat floor and practical 366 L + 14 L frunk storage.",
+    ],
+    editorialCons: [
+      "7.2 kW AC fast-charger is optional at extra cost on most variants.",
+      "Rear width comfortably seats two adults rather than three.",
+    ],
+    ownershipConsiderations: [
+      "Choose the 35 kWh Long Range if you plan weekend inter-city trips; 25 kWh excels as a pure city car.",
+    ],
+    suitableUsers: [
+      "Urban households wanting an easy-to-park electric second or primary car",
+      "Safety-conscious city commuters",
+    ],
+    similarVehicleIds: ["tata-nexon-ev", "mg-windsor-ev"],
+    officialReferenceUrl: "https://ev.tatamotors.com/suv/punch.html",
+    officialReferenceLabel: "Tata.ev Official Punch.ev Specifications",
+    lastVerifiedDate: "2026-12-19",
+  },
+  {
+    id: "mg-windsor-ev",
+    slug: "mg-windsor-ev",
+    name: "MG Windsor EV",
+    brandId: "mg-motor",
+    brandName: "JSW MG Motor",
+    model: "Windsor EV",
+    category: "electric-cars",
+    compareGroup: "ev",
+    bodyType: "Electric CUV",
+    modelYear: 2024,
+    launchDate: "2024-09-11",
+    image: "/images/cat-ev.jpg",
+    trending: true,
+    overview:
+      "The MG Windsor EV focuses on rear-seat lounge comfort with a 2,700 mm wheelbase, 135-degree reclining Aero Lounge seats, a 38 kWh LFP prismatic battery, and optional Battery-as-a-Service (BaaS) or full-purchase pricing.",
+    priceMinINR: 1349800,
+    priceMaxINR: 1549800,
+    priceBasis:
+      "Reference ex-showroom full-purchase price (Excite to Essence; BaaS battery-rental pricing also offered separately — verify with MG Motor India).",
+    variants: [
+      {
+        name: "Excite (38 kWh Full Purchase)",
+        fuelOrPowertrain: "Electric 38 kWh LFP",
+        transmission: "Single-Speed Automatic",
+        exShowroomINR: 1349800,
+      },
+      {
+        name: "Exclusive (38 kWh Full Purchase)",
+        fuelOrPowertrain: "Electric 38 kWh LFP",
+        transmission: "Single-Speed Automatic",
+        exShowroomINR: 1449800,
+      },
+      {
+        name: "Essence (38 kWh Full Purchase)",
+        fuelOrPowertrain: "Electric 38 kWh LFP",
+        transmission: "Single-Speed Automatic",
+        exShowroomINR: 1549800,
+      },
+    ],
+    claimedEfficiencyLabel: "ARAI Claimed Range",
+    claimedEfficiencyValue: "332 km (ARAI certified)",
+    efficiencyNumeric: 332,
+    testedEfficiencyValue: "Not independently tested by MotorVista",
+    cardHighlights: [
+      { label: "Battery", value: "38 kWh LFP Prismatic" },
+      { label: "Claimed Range", value: "332 km (ARAI)" },
+      { label: "Wheelbase", value: "2,700 mm" },
+      { label: "Boot Space", value: "Up to 604 Litres" },
+    ],
+    specs: {
+      batteryCapacity: "38 kWh Prismatic LFP Battery (IP67)",
+      motorPower: "100 kW (136 PS) | 200 Nm Torque",
+      claimedRange: "332 km (ARAI)",
+      testedRange: "Not independently tested by MotorVista",
+      chargingTime:
+        "DC Fast Charge (0–80%): ~55 min (up to 45 kW CCS2) | AC 7.4 kW (0–100%): ~6.5 hrs",
+      chargingConnector: "CCS2",
+      chargingOptions: "3.3 kW / 7.4 kW AC Home Charging + Public CCS2 DC Fast Charging",
+      batteryWarranty:
+        "8 Years / 1,60,000 km standard (Lifetime warranty for first owner terms apply — verify MG India conditions)",
+      vehicleWarranty: "3 Years / Unlimited km standard warranty",
+      ownershipInformation:
+        "Available via full purchase or BaaS per-km battery rental plan; 604-litre boot on Excite/Exclusive (579L with Essence subwoofer).",
+      energyConsumptionKwhPer100Km: 13.8,
+      seatingCapacity: 5,
+      safetyFeatures:
+        "6 Airbags, ESP, Hill-Start & Hill Descent Control, Electronic Parking Brake, All-Wheel Disc Brakes, 360-degree camera on higher trims",
+    },
+    editorialPros: [
+      "Generous 2,700 mm wheelbase and 135-degree reclining rear bench create standout cabin space.",
+      "Large 579–604 litre luggage capacity suits airport runs and family trips.",
+    ],
+    editorialCons: [
+      "Most climate and mirror controls live inside the central touchscreen rather than physical buttons.",
+      "45 kW peak DC charging rate is moderate compared to faster 60+ kW architectures.",
+    ],
+    ownershipConsiderations: [
+      "Read Battery-as-a-Service (BaaS) minimum monthly km clauses carefully vs full battery ownership.",
+    ],
+    suitableUsers: [
+      "Chauffeur-driven buyers and families prioritizing rear legroom and boot capacity",
+      "Urban & metro-ring commuters",
+    ],
+    similarVehicleIds: ["tata-nexon-ev", "tata-punch-ev"],
+    officialReferenceUrl: "https://www.mgmotor.co.in/vehicles/mgwindsor",
+    officialReferenceLabel: "JSW MG Motor India Official Windsor EV Page",
+    lastVerifiedDate: "2026-12-19",
+  },
+  {
+    id: "ultraviolette-f77-mach-2",
+    slug: "ultraviolette-f77-mach-2",
+    name: "Ultraviolette F77 Mach 2",
+    brandId: "ultraviolette",
+    brandName: "Ultraviolette",
+    model: "F77 Mach 2",
+    category: "electric-bikes",
+    compareGroup: "ev",
+    bodyType: "Performance Electric Motorcycle",
+    modelYear: 2024,
+    launchDate: "2024-04-24",
+    image: "/images/cat-ev-bike.svg",
+    trending: true,
+    overview:
+      "Engineered in Bengaluru, the Ultraviolette F77 Mach 2 is a high-performance electric sport motorcycle offering 7.1 kWh and 10.3 kWh SRB10 battery packs, 10 levels of regenerative braking, and multi-level traction control.",
+    priceMinINR: 299000,
+    priceMaxINR: 399000,
+    priceBasis:
+      "Reference ex-showroom range (Standard 7.1 kWh vs Recon 10.3 kWh; optional Violette AI/performance packs extra).",
+    variants: [
+      {
+        name: "F77 Mach 2 Standard (7.1 kWh)",
+        fuelOrPowertrain: "Electric 7.1 kWh",
+        transmission: "Direct Chain Drive",
+        exShowroomINR: 299000,
+      },
+      {
+        name: "F77 Mach 2 Recon (10.3 kWh)",
+        fuelOrPowertrain: "Electric 10.3 kWh",
+        transmission: "Direct Chain Drive",
+        exShowroomINR: 399000,
+      },
+    ],
+    claimedEfficiencyLabel: "IDC Claimed Range",
+    claimedEfficiencyValue: "211 km (Standard) / 323 km (Recon) — IDC",
+    efficiencyNumeric: 211,
+    testedEfficiencyValue:
+      "Not independently tested by MotorVista; high-speed Ballistic mode reduces range significantly vs Glide mode.",
+    cardHighlights: [
+      { label: "Battery", value: "7.1 kWh / 10.3 kWh" },
+      { label: "Peak Power", value: "27 kW / 30 kW (40.2 hp)" },
+      { label: "Claimed Range", value: "211–323 km (IDC)" },
+      { label: "Safety", value: "Dual ABS + 3-Level TCS" },
+    ],
+    specs: {
+      batteryCapacity: "7.1 kWh (Standard) / 10.3 kWh SRB10 (Recon) IP67 Aluminum Enclosure",
+      motorPower: "27 kW (36.2 hp, 90 Nm) Standard | 30 kW (40.2 hp, 100 Nm) Recon",
+      claimedRange: "211 km (Standard) | 323 km (Recon) — IDC",
+      testedRange: "Not independently tested by MotorVista",
+      chargingTime:
+        "Standard charger ~5 hrs (20–80%) | Boost charger ~2.5 hrs (20–80%) | Supernova DC fast charging supported",
+      chargingConnector: "Ultraviolette Type-6 / Proprietary AC & Supernova DC port",
+      chargingOptions:
+        "Standard AC Charger, Boost Charger (optional), Ultraviolette Supernova public fast chargers",
+      batteryWarranty: "Up to 8 Years / 8,00,000 km on Recon (verify package & Standard terms)",
+      vehicleWarranty: "3 Years / 30,000 km standard vehicle warranty (verify terms)",
+      ownershipInformation:
+        "3 ride modes (Glide, Combat, Ballistic), up to 10 regen levels, Hill Hold, Dynamic Stability Control (UV DSC), and Park Assist reverse.",
+      energyConsumptionKwhPer100Km: 3.8,
+      safetyFeatures:
+        "Dual-Channel Bosch ABS, 3-level Traction Control (Recon), Dynamic Stability Control, Lockdown & Crash Alert",
+    },
+    editorialPros: [
+      "Largest two-wheeler battery capacity in India (10.3 kWh on Recon) with 100 Nm motor torque.",
+      "Comprehensive electronics suite including traction control, 10-step regen, and dual-channel ABS.",
+    ],
+    editorialCons: [
+      "197–207 kg kerb weight and committed sport ergonomics feel heavy in tight city traffic.",
+      "Higher ex-showroom pricing puts it against twin-cylinder 300–450 cc petrol motorcycles.",
+    ],
+    ownershipConsiderations: [
+      "Verify availability of Ultraviolette SpaceStations and Supernova chargers in your city.",
+    ],
+    suitableUsers: [
+      "Performance motorcycle enthusiasts seeking instant electric torque",
+      "Riders with dedicated home/office 15A charging",
+    ],
+    similarVehicleIds: ["revolt-rv400", "yamaha-r15-v4"],
+    officialReferenceUrl: "https://www.ultraviolette.com/f77",
+    officialReferenceLabel: "Ultraviolette Official F77 Mach 2 Page",
+    lastVerifiedDate: "2026-12-19",
+  },
+  {
+    id: "revolt-rv400",
+    slug: "revolt-rv400",
+    name: "Revolt RV400",
+    brandId: "revolt",
+    brandName: "Revolt Motors",
+    model: "RV400",
+    category: "electric-bikes",
+    compareGroup: "ev",
+    bodyType: "Commuter Electric Motorcycle",
+    modelYear: 2024,
+    launchDate: "2019-08-28",
+    image: "/images/cat-ev-bike.svg",
+    trending: false,
+    overview:
+      "The Revolt RV400 is a lightweight urban commuter electric motorcycle featuring a 3.24 kWh removable lithium-ion battery pack that can be charged either on the bike or indoors using a standard domestic socket.",
+    priceMinINR: 119950,
+    priceMaxINR: 139950,
+    priceBasis:
+      "Reference ex-showroom range (BRZ vs RV400; verify promotional offers and state EV subsidies with Revolt).",
+    variants: [
+      {
+        name: "RV400 BRZ (3.24 kWh)",
+        fuelOrPowertrain: "Electric 3.24 kWh",
+        transmission: "Single-Speed Belt Drive",
+        exShowroomINR: 119950,
+      },
+      {
+        name: "RV400 Standard (3.24 kWh)",
+        fuelOrPowertrain: "Electric 3.24 kWh",
+        transmission: "Single-Speed Belt Drive",
+        exShowroomINR: 139950,
+      },
+    ],
+    claimedEfficiencyLabel: "Claimed Range (Eco Mode)",
+    claimedEfficiencyValue: "Up to 150 km (Eco) / ~100 km (Normal) / ~80 km (Sport)",
+    efficiencyNumeric: 100,
+    testedEfficiencyValue: "Not independently tested by MotorVista",
+    cardHighlights: [
+      { label: "Battery", value: "3.24 kWh Removable" },
+      { label: "Motor", value: "3 kW Mid-Drive" },
+      { label: "Claimed Range", value: "Up to 150 km (Eco)" },
+      { label: "Kerb Weight", value: "108 kg" },
+    ],
+    specs: {
+      batteryCapacity: "3.24 kWh Removable Lithium-Ion (IP67 rated)",
+      motorPower: "3 kW Rated Mid-Drive Motor (5 kW Peak, 170 Nm at wheel)",
+      claimedRange: "Up to 150 km (Eco) | ~100 km (Normal) | ~80 km (Sport)",
+      testedRange: "Not independently tested by MotorVista",
+      chargingTime: "0–75% in ~3 hrs | 0–100% in ~4.5 hrs (standard 15A home socket)",
+      chargingConnector: "15A Domestic Charger (Removable Battery Pack)",
+      chargingOptions: "On-board charging or remove 19 kg battery to charge indoors",
+      batteryWarranty: "5 Years / 75,000 km (verify current Revolt warranty sheet)",
+      vehicleWarranty: "5 Years / 75,000 km standard warranty (verify terms)",
+      ownershipInformation:
+        "3 riding modes (Eco, Normal, Sport), upside-down front forks, 215 mm ground clearance, and app-based diagnostics on RV400.",
+      energyConsumptionKwhPer100Km: 3.2,
+      safetyFeatures: "240 mm Front & Rear Disc Brakes with Combi-Brake System (CBS), side-stand sensor",
+    },
+    editorialPros: [
+      "Removable 3.24 kWh battery enables apartment riders without ground-floor sockets to charge indoors.",
+      "Light 108 kg weight makes city filtering effortless.",
+    ],
+    editorialCons: [
+      "Uses CBS rather than ABS, and top speed is tuned for urban speeds (~85 km/h).",
+      "19 kg battery pack is manageable for occasional carrying but heavy for daily multi-floor stairs.",
+    ],
+    ownershipConsiderations: [
+      "Check nearest Revolt Hub service centre availability before purchase.",
+    ],
+    suitableUsers: [
+      "Apartment commuters needing removable indoor battery charging",
+      "Short-to-medium distance city riders wanting motorcycle posture over scooters",
+    ],
+    similarVehicleIds: ["ultraviolette-f77-mach-2", "ather-rizta"],
+    officialReferenceUrl: "https://www.revoltmotors.com/rv400",
+    officialReferenceLabel: "Revolt Motors Official RV400 Page",
+    lastVerifiedDate: "2026-12-19",
+  },
+];
