@@ -7,8 +7,8 @@ import { siteConfig } from "@/config/site";
 import { safeJsonLd, sanitizeExternalUrl } from "@/lib/security";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { TechDiagram } from "@/components/TechDiagram";
-import { NativeBannerAd } from "@/components/NativeBannerAd";
-import { SidebarAd } from "@/components/SidebarAd";
+import { NativeBannerAd } from "@/components/ads/NativeBannerAd";
+import { SidebarAd } from "@/components/ads/SidebarAd";
 
 export function generateStaticParams() {
   return AUTO_TECH_TOPICS.map((t) => ({ slug: t.slug }));
@@ -97,7 +97,7 @@ export default async function AutoTechDetailPage({
                 ) : null}
               </section>
               {idx === 0 ? (
-                <NativeBannerAd placementId="mv-guides-native-inline" />
+                <NativeBannerAd placementId="mv-editorial-native-inline" />
               ) : null}
             </React.Fragment>
           ))}
@@ -144,8 +144,8 @@ export default async function AutoTechDetailPage({
         <aside className="lg:col-span-4">
           <div className="sticky top-24">
             <SidebarAd
-              primaryPlacementId="mv-guides-sidebar-300x250"
-              secondaryPlacementId="mv-guides-sidebar-160x600"
+              primaryPlacementId="mv-editorial-sidebar-300x250"
+              secondaryPlacementId="mv-editorial-sidebar-160x300"
             />
           </div>
         </aside>

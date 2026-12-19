@@ -9,13 +9,13 @@ import {
   Compass,
   Cpu,
   GitCompareArrows,
+  ShieldCheck,
   Wrench,
 } from "lucide-react";
 import { Hero } from "@/components/Hero";
-import { BannerAd } from "@/components/BannerAd";
-import { NativeBannerAd } from "@/components/NativeBannerAd";
-import { SidebarAd } from "@/components/SidebarAd";
-import { AdSlot } from "@/components/AdSlot";
+import { BannerAd } from "@/components/ads/BannerAd";
+import { NativeBannerAd } from "@/components/ads/NativeBannerAd";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { VehicleCard } from "@/components/VehicleCard";
 import { ArticleCard } from "@/components/ArticleCard";
 import { CATEGORIES } from "@/data/categories";
@@ -36,7 +36,7 @@ export default function HomePage() {
 
   return (
     <div className="space-y-12 pb-8">
-      {/* SECTION 2: TOP ADVERTISEMENT (728x90 Desktop / 320x50 Mobile) */}
+      {/* 728x90 TOP LEADERBOARD (Desktop) & 320x50 MOBILE BANNER */}
       <div className="pt-4">
         <BannerAd
           desktopPlacementId="mv-home-top-728x90"
@@ -44,10 +44,10 @@ export default function HomePage() {
         />
       </div>
 
-      {/* SECTION 3: HERO */}
+      {/* HERO — DISCOVER YOUR NEXT RIDE */}
       <Hero />
 
-      {/* SECTION 4: VEHICLE CATEGORIES (8 Visual Cards) */}
+      {/* VEHICLE CATEGORIES */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -99,12 +99,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 6: NATIVE ADVERTISEMENT AFTER VEHICLE CATEGORIES */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <NativeBannerAd placementId="mv-home-native-categories" />
+      {/* 468x60 SECONDARY BANNER (Between Categories & Trending Vehicles) */}
+      <div className="flex justify-center px-4">
+        <AdSlot placementId="mv-home-post-categories-468x60" />
       </div>
 
-      {/* SECTION 5: TRENDING VEHICLES + DESKTOP SIDEBAR (300x250) */}
+      {/* TRENDING VEHICLES */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -124,48 +124,19 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-9 xl:grid-cols-3">
-            {trending.map((vehicle) => (
-              <VehicleCard key={vehicle.id} vehicle={vehicle} />
-            ))}
-          </div>
-
-          <div className="lg:col-span-3 space-y-6">
-            <SidebarAd primaryPlacementId="mv-home-sidebar-300x250" />
-            <div className="waterglass-deep rounded-2xl p-5 space-y-3">
-              <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#F4FAFF]">
-                <Compass className="h-4 w-4 text-[#67DCEB]" aria-hidden="true" />
-                Quick Research Shortcuts
-              </h3>
-              <ul className="space-y-2 text-xs text-[#A5B8C8]">
-                <li>
-                  <Link href="/finder" className="hover:text-[#67DCEB]">
-                    → Filter by Budget, Fuel &amp; Mileage
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/price-explorer" className="hover:text-[#67DCEB]">
-                    → Check State RTO &amp; On-Road Estimates
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/compare" className="hover:text-[#67DCEB]">
-                    → Compare 2 or 3 Vehicles Side-by-Side
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {trending.map((vehicle) => (
+            <VehicleCard key={vehicle.id} vehicle={vehicle} />
+          ))}
         </div>
       </section>
 
-      {/* 468x60 BANNER BETWEEN EDITORIAL SECTIONS */}
-      <div className="flex justify-center px-4">
-        <AdSlot placementId="mv-home-mid-468x60" />
+      {/* NATIVE BANNER (Between Trending Vehicles & Latest Auto Information) */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <NativeBannerAd placementId="mv-home-native-editorial" />
       </div>
 
-      {/* SECTION 7: LATEST AUTOMOBILE INFORMATION */}
+      {/* LATEST AUTOMOBILE INFORMATION + 300x250 DESKTOP SIDEBAR */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -185,28 +156,47 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {latestUpdates.map((item) => (
-            <ArticleCard
-              key={item.slug}
-              href={`/updates/${item.slug}`}
-              title={item.headline}
-              summary={item.summary}
-              badge={item.category}
-              publishedDate={item.publishedDate}
-              lastUpdated={item.lastUpdated}
-              image={item.image}
-            />
-          ))}
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="grid gap-6 md:grid-cols-3 lg:col-span-8 xl:col-span-9">
+            {latestUpdates.map((item) => (
+              <ArticleCard
+                key={item.slug}
+                href={`/updates/${item.slug}`}
+                title={item.headline}
+                summary={item.summary}
+                badge={item.category}
+                publishedDate={item.publishedDate}
+                lastUpdated={item.lastUpdated}
+                image={item.image}
+              />
+            ))}
+          </div>
+
+          <aside className="lg:col-span-4 xl:col-span-3 space-y-5">
+            <AdSlot placementId="mv-home-sidebar-300x250" />
+            <div className="waterglass-deep rounded-2xl p-4 space-y-2.5">
+              <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#F4FAFF]">
+                <Compass className="h-4 w-4 text-[#67DCEB]" aria-hidden="true" />
+                Research Shortcuts
+              </h3>
+              <ul className="space-y-1.5 text-xs text-[#A5B8C8]">
+                <li>
+                  <Link href="/finder" className="hover:text-[#67DCEB]">
+                    → Filter by Budget, Fuel &amp; Mileage
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/price-explorer" className="hover:text-[#67DCEB]">
+                    → Check State RTO &amp; On-Road Estimates
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </section>
 
-      {/* NATIVE BANNER BETWEEN ARTICLE GROUPS */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <NativeBannerAd placementId="mv-home-native-articles" />
-      </div>
-
-      {/* SECTION 8: POPULAR COMPARISONS */}
+      {/* VEHICLE COMPARISONS + 160x300 SECONDARY VERTICAL BANNER */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -226,33 +216,39 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {POPULAR_COMPARISONS.map((cmp) => (
-            <Link
-              key={cmp.id}
-              href={`/compare?v=${cmp.vehicleIds.map(encodeURIComponent).join(",")}`}
-              className="waterglass-card flex flex-col justify-between rounded-2xl p-5"
-            >
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5C9DF5]/35 bg-[#5C9DF5]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#5C9DF5]">
-                  <GitCompareArrows className="h-3 w-3" aria-hidden="true" />
-                  {cmp.categoryLabel}
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="grid gap-4 md:grid-cols-2 lg:col-span-9 xl:col-span-10">
+            {POPULAR_COMPARISONS.map((cmp) => (
+              <Link
+                key={cmp.id}
+                href={`/compare?v=${cmp.vehicleIds.map(encodeURIComponent).join(",")}`}
+                className="waterglass-card flex flex-col justify-between rounded-2xl p-5"
+              >
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5C9DF5]/35 bg-[#5C9DF5]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#5C9DF5]">
+                    <GitCompareArrows className="h-3 w-3" aria-hidden="true" />
+                    {cmp.categoryLabel}
+                  </span>
+                  <h3 className="font-display mt-3 text-base font-bold text-[#F4FAFF]">
+                    {cmp.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-[#A5B8C8]">{cmp.subtitle}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#67DCEB]">
+                  Compare Specifications
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
-                <h3 className="font-display mt-3 text-base font-bold text-[#F4FAFF]">
-                  {cmp.title}
-                </h3>
-                <p className="mt-1 text-xs text-[#A5B8C8]">{cmp.subtitle}</p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#67DCEB]">
-                Compare Specifications
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
+              </Link>
+            ))}
+          </div>
+
+          <aside className="hidden lg:flex lg:col-span-3 xl:col-span-2 lg:justify-center lg:items-start">
+            <AdSlot placementId="mv-home-sidebar-160x300" />
+          </aside>
         </div>
       </section>
 
-      {/* SECTION 9: BUYING GUIDES */}
+      {/* BUYING GUIDES + 160x600 DESKTOP SKYSCRAPER */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -272,22 +268,28 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredGuides.map((guide) => (
-            <ArticleCard
-              key={guide.slug}
-              href={`/buying-guides/${guide.slug}`}
-              title={guide.title}
-              summary={guide.summary}
-              badge={guide.category}
-              publishedDate={guide.publishedDate}
-              lastUpdated={guide.lastUpdated}
-            />
-          ))}
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-9 xl:col-span-10 xl:grid-cols-3">
+            {featuredGuides.map((guide) => (
+              <ArticleCard
+                key={guide.slug}
+                href={`/buying-guides/${guide.slug}`}
+                title={guide.title}
+                summary={guide.summary}
+                badge={guide.category}
+                publishedDate={guide.publishedDate}
+                lastUpdated={guide.lastUpdated}
+              />
+            ))}
+          </div>
+
+          <aside className="hidden lg:flex lg:col-span-3 xl:col-span-2 lg:justify-center lg:items-start">
+            <AdSlot placementId="mv-home-sidebar-160x600" />
+          </aside>
         </div>
       </section>
 
-      {/* SECTION 10: ELECTRIC VEHICLE DISCOVERIES */}
+      {/* ELECTRIC VEHICLE DISCOVERIES */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="waterglass-panel rounded-3xl p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -320,9 +322,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 11 & 12: AUTOMOTIVE TECHNOLOGY + MAINTENANCE & OWNERSHIP */}
+      {/* AUTO TECHNOLOGY + MAINTENANCE & OWNERSHIP */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 grid gap-8 lg:grid-cols-2">
-        {/* Auto Tech */}
         <div className="waterglass-deep rounded-3xl p-6 sm:p-7 space-y-5">
           <div className="flex items-center justify-between gap-2">
             <div>
@@ -360,7 +361,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Maintenance & Ownership */}
         <div className="waterglass-deep rounded-3xl p-6 sm:p-7 space-y-5">
           <div className="flex items-center justify-between gap-2">
             <div>
@@ -412,11 +412,40 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 13: FINAL ADVERTISEMENT NEAR FOOTER */}
-      <BannerAd
-        desktopPlacementId="mv-home-footer-728x90"
-        mobilePlacementId="mv-home-footer-320x50"
-      />
+      {/* FOOTER BANNER AREA (Non-duplicating Transparency Strip — all 9 zones active once above) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="waterglass-panel rounded-2xl p-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3">
+            <ShieldCheck
+              className="mt-0.5 h-5 w-5 shrink-0 text-[#67DCEB]"
+              aria-hidden="true"
+            />
+            <div>
+              <p className="font-display text-sm font-bold text-[#F4FAFF]">
+                Independent Research &amp; Transparent Advertising
+              </p>
+              <p className="text-xs text-[#A5B8C8]">
+                MotorVista keeps all vehicle specifications, tools, and guides
+                free without accounts or subscriptions.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs">
+            <Link
+              href="/advertising-disclosure"
+              className="waterglass-pill rounded-xl px-3.5 py-2 font-semibold text-[#67DCEB] hover:border-[#67DCEB]/50"
+            >
+              Advertising Disclosure
+            </Link>
+            <Link
+              href="/contact"
+              className="waterglass-pill rounded-xl px-3.5 py-2 font-semibold text-[#F4FAFF] hover:border-white/30"
+            >
+              Advertise / Contact
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

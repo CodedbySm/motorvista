@@ -7,8 +7,8 @@ import { UPDATE_ARTICLES, getUpdateBySlug } from "@/data/articles";
 import { siteConfig } from "@/config/site";
 import { safeJsonLd, sanitizeExternalUrl } from "@/lib/security";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { SidebarAd } from "@/components/SidebarAd";
-import { NativeBannerAd } from "@/components/NativeBannerAd";
+import { SidebarAd } from "@/components/ads/SidebarAd";
+import { NativeBannerAd } from "@/components/ads/NativeBannerAd";
 
 export function generateStaticParams() {
   return UPDATE_ARTICLES.map((a) => ({ slug: a.slug }));
@@ -114,7 +114,7 @@ export default async function UpdateDetailPage({
             ))}
           </section>
 
-          <NativeBannerAd placementId="mv-guides-native-inline" />
+          <NativeBannerAd placementId="mv-editorial-native-inline" />
 
           <section className="rounded-2xl border border-[#5C9DF5]/35 bg-[#5C9DF5]/10 p-5 space-y-2">
             <h2 className="font-display text-sm font-bold text-[#5C9DF5] uppercase">
@@ -145,8 +145,8 @@ export default async function UpdateDetailPage({
         <aside className="lg:col-span-4">
           <div className="sticky top-24">
             <SidebarAd
-              primaryPlacementId="mv-guides-sidebar-300x250"
-              secondaryPlacementId="mv-guides-sidebar-160x600"
+              primaryPlacementId="mv-editorial-sidebar-300x250"
+              secondaryPlacementId="mv-editorial-sidebar-160x300"
             />
           </div>
         </aside>

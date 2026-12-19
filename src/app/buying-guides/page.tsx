@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { BUYING_GUIDES } from "@/data/guides";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleCard } from "@/components/ArticleCard";
-import { BannerAd } from "@/components/BannerAd";
-import { NativeBannerAd } from "@/components/NativeBannerAd";
-import { SidebarAd } from "@/components/SidebarAd";
+import { BannerAd } from "@/components/ads/BannerAd";
+import { NativeBannerAd } from "@/components/ads/NativeBannerAd";
+import { SidebarAd } from "@/components/ads/SidebarAd";
 
 export const metadata: Metadata = {
   title: "Automotive Buying Guides for India — Cars, Bikes, EVs, Insurance & Loans",

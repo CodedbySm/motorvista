@@ -5,9 +5,9 @@ import { BookOpen, Calendar, CheckCircle2, ExternalLink } from "lucide-react";
 import type { GuideRecord } from "@/data/types";
 import { getGuideBySlug } from "@/data/guides";
 import { sanitizeExternalUrl } from "@/lib/security";
-import { AdSlot } from "@/components/AdSlot";
-import { NativeBannerAd } from "@/components/NativeBannerAd";
-import { SidebarAd } from "@/components/SidebarAd";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { NativeBannerAd } from "@/components/ads/NativeBannerAd";
+import { SidebarAd } from "@/components/ads/SidebarAd";
 import { TechDiagram } from "@/components/TechDiagram";
 
 export function BuyingGuide({ guide }: { guide: GuideRecord }) {

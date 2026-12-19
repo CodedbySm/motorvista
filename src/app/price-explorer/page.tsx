@@ -2,7 +2,7 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PriceAndCostClient } from "@/components/PriceAndCostClient";
-import { BannerAd } from "@/components/BannerAd";
+import { BannerAd } from "@/components/ads/BannerAd";
 
 export const metadata: Metadata = {
   title: "Indian Price Explorer & Ownership Cost Calculator",

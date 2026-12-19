@@ -6,8 +6,8 @@ import { ComparisonProvider } from "@/context/ComparisonContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ConsentBanner } from "@/components/ConsentBanner";
-import { PopunderIntegration } from "@/components/PopunderIntegration";
-import { SocialBarIntegration } from "@/components/SocialBarIntegration";
+import { PopunderIntegration } from "@/components/ads/PopunderIntegration";
+import { SocialBarIntegration } from "@/components/ads/SocialBarIntegration";
 import { safeJsonLd } from "@/lib/security";
 
 const outfit = Outfit({

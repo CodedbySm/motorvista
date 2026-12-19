@@ -24,9 +24,9 @@ import { useComparison } from "@/context/ComparisonContext";
 import { formatINR, formatINRRange, sanitizeExternalUrl } from "@/lib/security";
 import { SpecificationTable } from "@/components/SpecificationTable";
 import { VehicleCard } from "@/components/VehicleCard";
-import { AdSlot } from "@/components/AdSlot";
-import { NativeBannerAd } from "@/components/NativeBannerAd";
-import { SidebarAd } from "@/components/SidebarAd";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { NativeBannerAd } from "@/components/ads/NativeBannerAd";
+import { SidebarAd } from "@/components/ads/SidebarAd";
 
 function buildSpecGroups(vehicle: VehicleRecord): {
   primaryTitle: string;

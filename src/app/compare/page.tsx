@@ -2,7 +2,8 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ComparisonTool } from "@/components/ComparisonTool";
-import { BannerAd } from "@/components/BannerAd";
+import { BannerAd } from "@/components/ads/BannerAd";
+import { SidebarAd } from "@/components/ads/SidebarAd";
 
 export const metadata: Metadata = {
   title: "Vehicle Comparison Tool — Compare Cars, Bikes, Scooters & EVs",
@@ -16,8 +17,8 @@ export default function ComparePage() {
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-6">
       <Breadcrumbs items={[{ label: "Vehicle Comparison Tool" }]} />
       <BannerAd
-        desktopPlacementId="mv-category-top-728x90"
-        mobilePlacementId="mv-category-top-320x50"
+        desktopPlacementId="mv-compare-top-728x90"
+        mobilePlacementId="mv-compare-top-320x50"
       />
       <header className="space-y-2">
         <h1 className="font-display text-3xl font-bold text-[#F4FAFF] sm:text-4xl">
@@ -37,6 +38,10 @@ export default function ComparePage() {
       >
         <ComparisonTool />
       </Suspense>
+
+      <div className="flex justify-center pt-2">
+        <SidebarAd primaryPlacementId="mv-compare-sidebar-300x250" />
+      </div>
     </div>
   );
 }

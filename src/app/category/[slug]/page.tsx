@@ -9,9 +9,9 @@ import { ACCESSORIES } from "@/data/accessories";
 import { siteConfig } from "@/config/site";
 import { safeJsonLd } from "@/lib/security";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { BannerAd } from "@/components/BannerAd";
-import { NativeBannerAd } from "@/components/NativeBannerAd";
-import { SidebarAd } from "@/components/SidebarAd";
+import { BannerAd } from "@/components/ads/BannerAd";
+import { NativeBannerAd } from "@/components/ads/NativeBannerAd";
+import { SidebarAd } from "@/components/ads/SidebarAd";
 import { VehicleFinder } from "@/components/VehicleFinder";
 import { SpecificationTable } from "@/components/SpecificationTable";
 

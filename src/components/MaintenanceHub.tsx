@@ -3,8 +3,8 @@ import { AlertTriangle, CheckCircle2, ExternalLink, Wrench } from "lucide-react"
 import type { MaintenanceTopic } from "@/data/types";
 import { sanitizeExternalUrl } from "@/lib/security";
 import { TechDiagram } from "@/components/TechDiagram";
-import { NativeBannerAd } from "@/components/NativeBannerAd";
-import { SidebarAd } from "@/components/SidebarAd";
+import { NativeBannerAd } from "@/components/ads/NativeBannerAd";
+import { SidebarAd } from "@/components/ads/SidebarAd";
 
 export function MaintenanceHub({ topic }: { topic: MaintenanceTopic }) {
   return (
@@ -62,7 +62,7 @@ export function MaintenanceHub({ topic }: { topic: MaintenanceTopic }) {
           </section>
         ))}
 
-        <NativeBannerAd placementId="mv-guides-native-inline" />
+        <NativeBannerAd placementId="mv-editorial-native-inline" />
 
         <section className="waterglass-panel rounded-2xl p-6 space-y-3">
           <h2 className="font-display text-lg font-bold text-[#F4FAFF]">
@@ -106,8 +106,8 @@ export function MaintenanceHub({ topic }: { topic: MaintenanceTopic }) {
       <aside className="lg:col-span-4 space-y-6">
         <div className="sticky top-24">
           <SidebarAd
-            primaryPlacementId="mv-guides-sidebar-300x250"
-            secondaryPlacementId="mv-guides-sidebar-160x600"
+            primaryPlacementId="mv-editorial-sidebar-300x250"
+            secondaryPlacementId="mv-editorial-sidebar-160x300"
           />
         </div>
       </aside>

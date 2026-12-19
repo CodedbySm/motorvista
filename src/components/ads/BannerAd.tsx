@@ -1,5 +1,5 @@
 import React from "react";
-import { AdSlot } from "@/components/AdSlot";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 interface BannerAdProps {
   desktopPlacementId?: string;

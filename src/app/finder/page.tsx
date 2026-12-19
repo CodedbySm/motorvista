@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ALL_VEHICLES } from "@/data/vehicles";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { VehicleFinder } from "@/components/VehicleFinder";
-import { BannerAd } from "@/components/BannerAd";
+import { BannerAd } from "@/components/ads/BannerAd";
 
 export const metadata: Metadata = {
   title: "Vehicle Finder — Filter Cars, Bikes, Scooters & EVs by Specs",

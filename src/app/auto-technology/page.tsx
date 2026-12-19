@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { AUTO_TECH_TOPICS } from "@/data/technology";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleCard } from "@/components/ArticleCard";
-import { BannerAd } from "@/components/BannerAd";
-import { NativeBannerAd } from "@/components/NativeBannerAd";
-import { SidebarAd } from "@/components/SidebarAd";
+import { BannerAd } from "@/components/ads/BannerAd";
+import { NativeBannerAd } from "@/components/ads/NativeBannerAd";
+import { SidebarAd } from "@/components/ads/SidebarAd";
 
 export const metadata: Metadata = {
   title: "Automotive Technology & Engineering Explained Simply",
@@ -22,8 +22,8 @@ export default function AutoTechnologyIndexPage() {
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-8">
       <Breadcrumbs items={[{ label: "Auto Technology" }]} />
       <BannerAd
-        desktopPlacementId="mv-guides-top-728x90"
-        mobilePlacementId="mv-guides-top-320x50"
+        desktopPlacementId="mv-editorial-top-468x60"
+        mobilePlacementId="mv-editorial-top-320x50"
       />
 
       <header className="waterglass-panel rounded-3xl p-6 sm:p-8 space-y-2">
@@ -56,7 +56,7 @@ export default function AutoTechnologyIndexPage() {
             ))}
           </div>
 
-          <NativeBannerAd placementId="mv-guides-native-inline" />
+          <NativeBannerAd placementId="mv-editorial-native-inline" />
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {secondGroup.map((t) => (
@@ -76,8 +76,8 @@ export default function AutoTechnologyIndexPage() {
         <aside className="lg:col-span-3">
           <div className="sticky top-24">
             <SidebarAd
-              primaryPlacementId="mv-guides-sidebar-300x250"
-              secondaryPlacementId="mv-guides-sidebar-160x600"
+              primaryPlacementId="mv-editorial-sidebar-300x250"
+              secondaryPlacementId="mv-editorial-sidebar-160x300"
             />
           </div>
         </aside>
