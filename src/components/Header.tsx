@@ -72,7 +72,7 @@ export function Header() {
   const navLinkClass = (href: string) => {
     const active =
       href === "/" ? pathname === "/" : pathname.startsWith(href);
-    return `rounded-xl px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition ${
+    return `rounded-xl px-2 py-1.5 text-xs font-medium whitespace-nowrap transition ${
       active
         ? "bg-[#67DCEB]/15 text-[#67DCEB] border border-[#67DCEB]/35"
         : "text-[#F4FAFF]/90 hover:bg-white/8 hover:text-[#67DCEB]"
@@ -81,21 +81,21 @@ export function Header() {
 
   return (
     <header className="waterglass-nav sticky top-0 z-40 w-full">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
         {/* Brand Logo */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-2"
+          className="flex shrink-0 items-center gap-2 rounded-xl focus-visible:outline-2"
           aria-label="MotorVista Home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#67DCEB]/45 bg-gradient-to-br from-[#67DCEB]/25 via-[#38CDBB]/15 to-[#5C9DF5]/25 shadow-inner">
-            <Compass className="h-5 w-5 text-[#67DCEB]" aria-hidden="true" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#67DCEB]/45 bg-gradient-to-br from-[#67DCEB]/25 via-[#38CDBB]/15 to-[#5C9DF5]/25 shadow-inner">
+            <Compass className="h-4 w-4 text-[#67DCEB]" aria-hidden="true" />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-display text-base font-bold tracking-tight text-[#F4FAFF] sm:text-lg">
+            <span className="font-display text-base font-bold tracking-tight text-[#F4FAFF]">
               Motor<span className="text-[#67DCEB]">Vista</span>
             </span>
-            <span className="hidden text-[10px] font-medium tracking-wider text-[#A5B8C8] uppercase sm:block">
+            <span className="hidden text-[9px] font-medium tracking-wider text-[#A5B8C8] uppercase 2xl:block">
               Explore Every Ride
             </span>
           </span>
@@ -104,7 +104,7 @@ export function Header() {
         {/* Desktop Primary Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-1 xl:flex"
+          className="hidden min-w-0 items-center gap-0.5 xl:flex"
         >
           <Link href="/" className={navLinkClass("/")}>
             Home
@@ -131,14 +131,14 @@ export function Header() {
                 setMoreOpenPath(null);
               }}
               aria-expanded={evOpen}
-              className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition ${
+              className={`inline-flex items-center gap-1 rounded-xl px-2 py-1.5 text-xs font-medium whitespace-nowrap transition ${
                 pathname.includes("electric") || pathname.includes("hybrid")
                   ? "border border-[#67DCEB]/35 bg-[#67DCEB]/15 text-[#67DCEB]"
                   : "text-[#F4FAFF]/90 hover:bg-white/8 hover:text-[#67DCEB]"
               }`}
             >
               Electric Vehicles
-              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              <ChevronDown className="h-3 w-3" aria-hidden="true" />
             </button>
             {evOpen ? (
               <div className="waterglass-deep absolute left-0 mt-2 w-56 rounded-2xl p-2 shadow-2xl">
@@ -198,10 +198,10 @@ export function Header() {
                 setEvOpenPath(null);
               }}
               aria-expanded={moreOpen}
-              className="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[13px] font-medium text-[#F4FAFF]/90 whitespace-nowrap transition hover:bg-white/8 hover:text-[#67DCEB]"
+              className="inline-flex items-center gap-1 rounded-xl px-2 py-1.5 text-xs font-medium text-[#F4FAFF]/90 whitespace-nowrap transition hover:bg-white/8 hover:text-[#67DCEB]"
             >
-              Tools &amp; Hubs
-              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              Tools
+              <ChevronDown className="h-3 w-3" aria-hidden="true" />
             </button>
             {moreOpen ? (
               <div className="waterglass-deep absolute right-0 mt-2 w-56 rounded-2xl p-2 shadow-2xl">
@@ -235,7 +235,7 @@ export function Header() {
         </nav>
 
         {/* Search + Compare + Mobile Trigger */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <form
             onSubmit={handleSearchSubmit}
             role="search"
@@ -246,7 +246,7 @@ export function Header() {
             </label>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#A5B8C8]"
+                className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#A5B8C8]"
                 aria-hidden="true"
               />
               <input
@@ -254,8 +254,8 @@ export function Header() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search cars, bikes, guides..."
-                className="w-44 rounded-xl border border-white/15 bg-white/6 py-1.5 pr-3 pl-8 text-xs text-[#F4FAFF] placeholder-[#A5B8C8] transition focus:w-56 focus:border-[#67DCEB]/60 focus:bg-white/10 focus:outline-none"
+                placeholder="Search..."
+                className="w-28 rounded-xl border border-white/15 bg-white/6 py-1.5 pr-2.5 pl-8 text-xs text-[#F4FAFF] placeholder-[#A5B8C8] transition focus:w-40 focus:border-[#67DCEB]/60 focus:bg-white/10 focus:outline-none 2xl:w-44"
               />
             </div>
           </form>

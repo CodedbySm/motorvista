@@ -7,12 +7,12 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/fix-win-rsc-export.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "preview:cf": "wrangler dev",
-    "deploy:cf": "next build && wrangler deploy"
+    "deploy:cf": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",
