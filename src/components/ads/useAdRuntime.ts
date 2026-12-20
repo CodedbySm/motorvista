@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { adsterraConfig, isProductionHostname } from "@/config/adsterra";
 
-const CONSENT_KEY = "motorvista_ad_consent_v1";
+const CONSENT_KEY = "motorvista_ad_consent_v2";
 
 function subscribeNoop() {
   return () => {};
@@ -29,14 +29,18 @@ function subscribeConsent(callback: () => void) {
 function getConsentSnapshot(): boolean {
   if (!adsterraConfig.respectConsent) return true;
   try {
-    return window.localStorage.getItem(CONSENT_KEY) === "granted";
+    const stored = window.localStorage.getItem(CONSENT_KEY);
+    if (adsterraConfig.requireExplicitOptIn) {
+      return stored === "granted";
+    }
+    return stored !== "essential-only";
   } catch {
-    return false;
+    return !adsterraConfig.requireExplicitOptIn;
   }
 }
 
-function getFalseSnapshot(): boolean {
-  return false;
+function getServerConsentSnapshot(): boolean {
+  return !adsterraConfig.respectConsent || !adsterraConfig.requireExplicitOptIn;
 }
 
 export function useAdRuntime() {
@@ -48,7 +52,7 @@ export function useAdRuntime() {
   const consented = useSyncExternalStore(
     subscribeConsent,
     getConsentSnapshot,
-    getFalseSnapshot
+    getServerConsentSnapshot
   );
 
   const isClient = hostname.length > 0;
