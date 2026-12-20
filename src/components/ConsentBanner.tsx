@@ -4,7 +4,7 @@ import React, { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 
-const CONSENT_KEY = "motorvista_ad_consent_v1";
+const CONSENT_KEY = "motorvista_ad_consent_v2";
 
 function subscribeConsent(callback: () => void) {
   window.addEventListener("mv-consent-updated", callback);
@@ -19,7 +19,7 @@ function getNeedsConsentSnapshot(): boolean {
   try {
     return !window.localStorage.getItem(CONSENT_KEY);
   } catch {
-    return true;
+    return false;
   }
 }
 
@@ -41,7 +41,9 @@ export function ConsentBanner() {
     return () => window.removeEventListener("mv-open-cookie-prefs", openPrefs);
   }, []);
 
-  const savePreference = (status: "granted" | "essential-only") => {
+  const savePreference = (
+    status: "granted" | "essential-only" | "dismissed"
+  ) => {
     try {
       window.localStorage.setItem(CONSENT_KEY, status);
     } catch {
@@ -71,9 +73,8 @@ export function ConsentBanner() {
               </p>
               <p className="text-xs leading-relaxed text-[#A5B8C8] sm:text-sm">
                 MotorVista requires no account or login. We use essential local
-                browser storage for your vehicle comparison tray and, once enabled,
-                third-party Adsterra advertising technologies subject to your choice.
-                Read our{" "}
+                browser storage for your vehicle comparison tray and third-party
+                Adsterra advertising to keep all guides free. Read our{" "}
                 <Link
                   href="/privacy-policy"
                   className="text-[#67DCEB] underline hover:text-[#38CDBB]"
@@ -93,8 +94,8 @@ export function ConsentBanner() {
           </div>
           <button
             type="button"
-            onClick={() => savePreference("essential-only")}
-            aria-label="Close and keep essential storage only"
+            onClick={() => savePreference("dismissed")}
+            aria-label="Dismiss notice"
             className="rounded-lg p-1.5 text-[#A5B8C8] hover:bg-white/10 hover:text-[#F4FAFF]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -108,14 +109,14 @@ export function ConsentBanner() {
             className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-[#F4FAFF] transition hover:bg-white/10"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-            Essential Only
+            Essential Only (Disable Ads)
           </button>
           <button
             type="button"
             onClick={() => savePreference("granted")}
             className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#67DCEB] to-[#38CDBB] px-4 py-2 text-xs font-bold text-[#07121C] transition hover:brightness-105"
           >
-            Accept All &amp; Support Free Access
+            Accept &amp; Support Free Access
           </button>
         </div>
       </div>

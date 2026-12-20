@@ -131,8 +131,14 @@ export interface AdsterraConfig {
   masterEnabled: boolean;
   /** Keep true to force development placeholders even on production hosts */
   developmentPreview: boolean;
-  /** Respect user consent choice before executing third-party ad scripts */
+  /** Respect user opt-out / consent preference stored in browser */
   respectConsent: boolean;
+  /**
+   * When false (default for Indian traffic), ads load immediately on production
+   * unless the visitor explicitly selects "Essential Only" to opt out.
+   * Set to true if you require strict opt-in before any ad loads.
+   */
+  requireExplicitOptIn: boolean;
   /**
    * Configured MotorVista production hostnames.
    * Add your custom production domain here (e.g. "motorvista.in", "www.motorvista.in")
@@ -149,6 +155,7 @@ export const adsterraConfig: AdsterraConfig = {
   masterEnabled: true,
   developmentPreview: false,
   respectConsent: true,
+  requireExplicitOptIn: false,
   productionHostnames: [
     "motorvista.ninetailfox77777.workers.dev",
     ...(envHost ? [envHost] : []),

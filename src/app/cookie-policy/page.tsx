@@ -31,8 +31,9 @@ export default function CookiePolicyPage() {
               IDs you added to the comparison tray.
             </li>
             <li>
-              <code>motorvista_ad_consent_v1</code> — stores your consent choice
-              (<code>granted</code> or <code>essential-only</code>).
+              <code>motorvista_ad_consent_v2</code> — stores your consent choice
+              (<code>granted</code>, <code>dismissed</code>, or{" "}
+              <code>essential-only</code>).
             </li>
           </ul>
         </section>
@@ -53,11 +54,12 @@ export default function CookiePolicyPage() {
             3. Advertising &amp; Third-Party Cookies
           </h2>
           <p>
-            When production Adsterra publisher tags are configured and you opt in
-            via &ldquo;Accept All&rdquo;, Adsterra and its advertising demand partners
-            may set third-party cookies or local tokens for frequency capping,
-            fraud prevention, and ad delivery. Choosing &ldquo;Essential Only&rdquo;
-            prevents third-party Adsterra script execution.
+            When production Adsterra publisher tags are active and you have not
+            opted out via &ldquo;Essential Only&rdquo;, Adsterra and its
+            advertising demand partners may set third-party cookies or local
+            tokens for frequency capping, fraud prevention, and ad delivery.
+            Choosing &ldquo;Essential Only&rdquo; prevents third-party Adsterra
+            script execution.
           </p>
         </section>
 

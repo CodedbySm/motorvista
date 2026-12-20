@@ -156,8 +156,8 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="grid gap-6 md:grid-cols-3 lg:col-span-8 xl:col-span-9">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_316px]">
+          <div className="grid gap-6 md:grid-cols-3">
             {latestUpdates.map((item) => (
               <ArticleCard
                 key={item.slug}
@@ -172,7 +172,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <aside className="lg:col-span-4 xl:col-span-3 space-y-5">
+          <aside className="space-y-5">
             <AdSlot placementId="mv-home-sidebar-300x250" />
             <div className="waterglass-deep rounded-2xl p-4 space-y-2.5">
               <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#F4FAFF]">
